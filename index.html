@@ -132,6 +132,8 @@ td.title { white-space: normal; min-width: 200px; }
 .cmt.reply { margin-left: 22px; padding-left: 12px; border-left: 2px solid var(--line); }
 .cmeta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 12px; color: var(--muted); }
 .cmeta strong { color: var(--ink); font-weight: 600; }
+.cmeta .vlink { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+.cmeta .vlink:hover { color: var(--ink); }
 .ctext { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .newtag { background: var(--plan-bg); color: var(--plan-ink); border-radius: 999px; padding: 0 7px; font-size: 11px; font-weight: 600; }
 footer { color: var(--muted); font-size: 13px; max-width: 72ch; }
@@ -298,6 +300,14 @@ footer p { margin: 0 0 6px; }
       return { top, replies, latest, platform: plats.get(top.platform) };
     }).sort((a, b) => b.latest - a.latest);
   }
+  // Link zum Video; bei YouTube direkt zum Kommentar (lc=), sonst Video- oder Profil-URL
+  function commentUrl(c, p) {
+    const it = state.items.find((i) => i.platform === c.platform && i.key === c.key);
+    const u = safeUrl(it && it.url);
+    const yt = u && u.match(/youtube\.com\/shorts\/([\w-]{6,})/);
+    if (yt && c.id && /^[\w.-]+$/.test(String(c.id))) return "https://www.youtube.com/watch?v=" + yt[1] + "&lc=" + encodeURIComponent(c.id);
+    return u || safeUrl(p && p.url);
+  }
   function visibleThreads() {
     const all = threads();
     if (state.commentFilter !== "new") return all;
@@ -326,7 +336,11 @@ footer p { margin: 0 0 6px; }
         h("div", { class: "cmeta" },
           reply ? null : h("span", { class: "dot", style: "background:" + color(p) }),
           h("strong", null, str(c.author) || "Unbekannt"),
-          reply ? null : h("span", null, str(c.label) + " · " + str(p.name)),
+          reply ? null : (() => {
+            const url = commentUrl(c, p);
+            const txt = str(c.label) + " · " + str(p.name);
+            return url ? h("a", { class: "vlink", href: url, target: "_blank", rel: "noopener", title: "Video öffnen" }, txt + " ↗") : h("span", null, txt);
+          })(),
           h("span", null, t ? fmtDay(t) + " " + fmtTime(t) : ""),
           num(c.likes) ? h("span", null, fmt(num(c.likes)) + " Likes") : null,
           since && t > since ? h("span", { class: "newtag" }, "neu") : null),
@@ -354,6 +368,8 @@ footer p { margin: 0 0 6px; }
       const it = state.items.find((i) => i.platform === pid && i.key === key);
       const stats = it ? [num(it.views) != null ? fmt(it.views) + " Aufrufe" : null, num(it.likes) != null ? fmt(it.likes) + " Likes" : null, tms(it.published) ? "online seit " + fmtDate(tms(it.published)) : null].filter(Boolean).join(", ") : "";
       lines.push("", "## " + (str(ts[0].top.label) || key) + " – " + str(p.name) + (stats ? " (" + stats + ")" : ""));
+      const vurl = safeUrl(it && it.url) || safeUrl(p.url);
+      if (vurl) lines.push("Link: " + vurl);
       for (const t of ts) {
         const one = (c, pre) => {
           const tt = tms(c.published);
