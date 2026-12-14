@@ -80,6 +80,12 @@ export function mergeItems(oldItems, platform, newItems, nowIso) {
     (b.published || "").localeCompare(a.published || "") || a.platform.localeCompare(b.platform));
 }
 
+// Ersetzt die Kommentare einer Plattform (gelöschte verschwinden so auch hier), neueste zuerst.
+export function replaceComments(oldComments, platform, newComments) {
+  return [...oldComments.filter((c) => c.platform !== platform), ...newComments]
+    .sort((a, b) => (b.published || "").localeCompare(a.published || "") || String(a.id).localeCompare(String(b.id)));
+}
+
 export function uniqueKeys(items) {
   const seen = new Map();
   for (const it of items) {

@@ -3,9 +3,12 @@
 // eingabe.json: { "platform": "tiktok", "t": "2026-12-14T19:47:00+01:00" (optional),
 //                 "snapshot": { "views": 157, "followers": 0, "likes": 6, "comments": 0 },
 //                 "items": [ { "key": "castle", "label": "Castle", "title": "...", "status": "online|geplant|privat",
-//                              "published": "2026-12-13T14:16:00+01:00", "views": 157, "likes": 6, "comments": 0, "blocks": 5350 } ] }
+//                              "published": "2026-12-13T14:16:00+01:00", "views": 157, "likes": 6, "comments": 0, "blocks": 5350 } ],
+//                 "comments": [ { "key": "castle", "author": "@name", "text": "...", "likes": 0,
+//                                 "published": "2026-12-14T20:00:00+01:00", "id": "optional", "parentId": "optional" } ] }
+// Werden "comments" mitgegeben, ersetzen sie alle bisherigen Kommentare dieser Plattform.
 import { readFile } from "node:fs/promises";
-import { readJson, writeJsonIfChanged, num, appendSnapshot, compact, mergeItems, uniqueKeys } from "./lib.mjs";
+import { readJson, writeJsonIfChanged, num, appendSnapshot, compact, mergeItems, uniqueKeys, replaceComments } from "./lib.mjs";
 
 const file = process.argv[2];
 if (!file) { console.error("Bitte die Eingabedatei angeben: node scripts/add-manual.mjs eingabe.json"); process.exit(1); }
@@ -34,6 +37,22 @@ if (Array.isArray(input.items)) {
     url: typeof i.url === "string" && i.url.startsWith("https://") ? i.url : null
   })));
   items = mergeItems(items, platform.id, clean, t);
+}
+if (Array.isArray(input.comments)) {
+  const commentFile = await readJson("data/comments.json", { comments: [] });
+  const labels = new Map(items.filter((i) => i.platform === platform.id).map((i) => [i.key, i.label]));
+  const clean = input.comments.map((c, n) => ({
+    platform: platform.id,
+    key: String(c.key || ""),
+    label: String(c.label || labels.get(String(c.key || "")) || c.key || ""),
+    id: String(c.id || platform.id + "-" + n + "-" + String(c.author || "").slice(0, 20) + "-" + String(c.published || "")),
+    parentId: c.parentId ? String(c.parentId) : null,
+    author: String(c.author || ""),
+    text: String(c.text || ""),
+    likes: num(c.likes),
+    published: c.published ? new Date(c.published).toISOString() : null
+  })).filter((c) => c.text);
+  await writeJsonIfChanged("data/comments.json", { comments: replaceComments(commentFile.comments || [], platform.id, clean) });
 }
 snapshots = compact(snapshots, t);
 await writeJsonIfChanged("data/snapshots.json", { snapshots });
