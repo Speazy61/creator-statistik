@@ -1,0 +1,46 @@
+{
+  "title": "Creator-Statistik",
+  "subtitle": "Block by Block Builds",
+  "platforms": [
+    {
+      "id": "youtube",
+      "name": "YouTube Shorts",
+      "type": "youtube",
+      "channelId": "UC8iWo9WkoOIzsZmICCrEtJA",
+      "handle": "@BlockByBlockExamples",
+      "url": "https://www.youtube.com/@BlockByBlockExamples/shorts",
+      "followerLabel": "Abonnenten",
+      "metrics": ["views", "followers", "likes", "comments"],
+      "slot": 1
+    },
+    {
+      "id": "tiktok",
+      "name": "TikTok",
+      "type": "manual",
+      "handle": "@blockbyblockexamples",
+      "url": "https://www.tiktok.com/@blockbyblockexamples",
+      "followerLabel": "Follower",
+      "metrics": ["views", "followers", "likes", "comments"],
+      "slot": 2
+    },
+    {
+      "id": "itch",
+      "name": "itch.io",
+      "type": "itch",
+      "handle": "",
+      "url": "",
+      "followerLabel": "Follower",
+      "metrics": ["views", "downloads"],
+      "slot": 3
+    }
+  ],
+  "builds": [
+    { "key": "castle", "label": "Castle", "match": ["castle"], "blocks": 5350 },
+    { "key": "tower", "label": "Wizard Tower", "match": ["tower"], "blocks": 2501 },
+    { "key": "villa", "label": "Modern Villa", "match": ["villa"], "blocks": 1925 },
+    { "key": "lighthouse", "label": "Lighthouse", "match": ["lighthouse"], "blocks": 2191 },
+    { "key": "house", "label": "Timber House", "match": ["house"], "blocks": 1574 },
+    { "key": "windmill", "label": "Windmill", "match": ["windmill"], "blocks": 1471 },
+    { "key": "pagoda", "label": "Pagoda", "match": ["pagoda"], "blocks": 3678 }
+  ]
+}

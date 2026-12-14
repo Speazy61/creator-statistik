@@ -1,0 +1,43 @@
+name: Zahlen aktualisieren
+
+on:
+  schedule:
+    - cron: "7 * * * *"   # jede Stunde, 7 Minuten nach voll (UTC; GitHub startet oft ein paar Minuten später)
+  workflow_dispatch: {}   # "Run workflow"-Knopf für sofortiges Aktualisieren
+
+permissions:
+  contents: write
+
+concurrency:
+  group: zahlen
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Zahlen abrufen
+        run: node scripts/update.mjs
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          ITCH_API_KEY: ${{ secrets.ITCH_API_KEY }}
+
+      - name: Änderungen speichern
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "Keine neuen Zahlen."
+          else
+            git commit -m "Zahlen aktualisiert"
+            git pull --rebase
+            git push
+          fi
