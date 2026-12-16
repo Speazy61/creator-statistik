@@ -2,7 +2,7 @@ name: Zahlen aktualisieren
 
 on:
   schedule:
-    - cron: "7 * * * *"   # jede Stunde, 7 Minuten nach voll (UTC; GitHub startet oft ein paar Minuten später)
+    - cron: "7 * * * *"   # Reserve; den Stundentakt übernimmt takt.yml, weil GitHub diesen Zeitplan oft auslässt
   workflow_dispatch: {}   # "Run workflow"-Knopf für sofortiges Aktualisieren
 
 permissions:

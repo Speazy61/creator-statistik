@@ -1,0 +1,42 @@
+name: Stundentakt
+
+# GitHub startet "schedule"-Abläufe bei kleinen Projekten oft stark verspätet oder gar nicht.
+# Dieser Ablauf ist deshalb der eigentliche Taktgeber: Er läuft knapp 6 Stunden, startet
+# jede volle Stunde (+5 Min.) "Zahlen aktualisieren" und startet sich am Ende selbst neu.
+# Der Zeitplan unten ist nur das Sicherheitsnetz, falls die Kette einmal abreißt.
+# Bei öffentlichen Projekten kosten Actions-Minuten nichts.
+
+on:
+  workflow_dispatch: {}
+  schedule:
+    - cron: "41 */6 * * *"
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: takt
+  cancel-in-progress: false
+
+jobs:
+  takt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Stündlich "Zahlen aktualisieren" starten
+        run: |
+          end=$(( $(date +%s) + 5*3600 + 40*60 ))
+          while :; do
+            gh workflow run update.yml && echo "Abruf gestartet: $(date -u +%H:%M) UTC" || echo "Start fehlgeschlagen"
+            now=$(date +%s)
+            next=$(( (now / 3600 + 1) * 3600 + 300 ))
+            [ "$next" -ge "$end" ] && break
+            sleep $(( next - now ))
+          done
+      - name: Kette fortsetzen
+        if: always()
+        run: gh workflow run takt.yml
