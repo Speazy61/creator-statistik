@@ -12,7 +12,7 @@
    "comments": null,
    "downloads": null,
    "blocks": 3678,
-   "url": null
+   "url": "https://www.tiktok.com/@blockbyblockexamples/video/7718781771965271318"
   },
   {
    "platform": "youtube",
@@ -40,7 +40,7 @@
    "comments": null,
    "downloads": null,
    "blocks": 1471,
-   "url": null
+   "url": "https://www.tiktok.com/@blockbyblockexamples/video/7718781439646502166"
   },
   {
    "platform": "youtube",
@@ -68,7 +68,7 @@
    "comments": null,
    "downloads": null,
    "blocks": 1574,
-   "url": null
+   "url": "https://www.tiktok.com/@blockbyblockexamples/video/7718781050331090198"
   },
   {
    "platform": "youtube",
@@ -83,6 +83,20 @@
    "downloads": null,
    "blocks": 1574,
    "url": null
+  },
+  {
+   "platform": "tiktok",
+   "key": "tower",
+   "label": "Wizard Tower",
+   "title": "Wizard tower in Minecraft, 2,501 blocks",
+   "status": "geplant",
+   "published": "2026-12-17T06:00:00.000Z",
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "downloads": null,
+   "blocks": 2501,
+   "url": "https://www.tiktok.com/@blockbyblockexamples/video/7719970239038999830"
   },
   {
    "platform": "youtube",
@@ -104,14 +118,14 @@
    "key": "lighthouse",
    "label": "Lighthouse",
    "title": "Lighthouse example, 2,191 blocks",
-   "status": "geplant",
+   "status": "online",
    "published": "2026-12-16T17:00:00.000Z",
-   "views": null,
-   "likes": null,
-   "comments": null,
+   "views": 105,
+   "likes": 6,
+   "comments": 0,
    "downloads": null,
    "blocks": 2191,
-   "url": null
+   "url": "https://www.tiktok.com/@blockbyblockexamples/video/7718780744012664086"
   },
   {
    "platform": "youtube",
@@ -135,12 +149,12 @@
    "title": "Modern villa example, 1,925 blocks",
    "status": "online",
    "published": "2026-12-15T17:00:00.000Z",
-   "views": 47,
-   "likes": null,
-   "comments": null,
+   "views": 145,
+   "likes": 5,
+   "comments": 0,
    "downloads": null,
    "blocks": 1925,
-   "url": null
+   "url": "https://www.tiktok.com/@blockbyblockexamples/video/7718780438956756246"
   },
   {
    "platform": "youtube",
@@ -156,20 +170,6 @@
    "blocks": 2501,
    "url": "https://www.youtube.com/shorts/HtOuNkC9-mc",
    "videoId": "HtOuNkC9-mc"
-  },
-  {
-   "platform": "tiktok",
-   "key": "tower",
-   "label": "Wizard Tower",
-   "title": "Wizard tower example, 2,501 blocks",
-   "status": "online",
-   "published": "2026-12-14T17:00:00.000Z",
-   "views": 0,
-   "likes": 0,
-   "comments": 0,
-   "downloads": null,
-   "blocks": 2501,
-   "url": null
   },
   {
    "platform": "youtube",
@@ -193,26 +193,12 @@
    "title": "Castle example, 5,350 blocks",
    "status": "online",
    "published": "2026-12-13T13:16:00.000Z",
-   "views": 157,
+   "views": 158,
    "likes": 6,
    "comments": 0,
    "downloads": null,
    "blocks": 5350,
-   "url": null
-  },
-  {
-   "platform": "tiktok",
-   "key": "castle-alt",
-   "label": "Castle (alte Version)",
-   "title": "Castle example, 5,350 blocks",
-   "status": "privat",
-   "published": "2026-12-13T12:59:00.000Z",
-   "views": 0,
-   "likes": 0,
-   "comments": 0,
-   "downloads": null,
-   "blocks": 5350,
-   "url": null
+   "url": "https://www.tiktok.com/@blockbyblockexamples/video/7718776812079271190"
   }
  ]
 }
