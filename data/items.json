@@ -57,6 +57,21 @@
    "url": null
   },
   {
+   "platform": "youtube",
+   "key": "house",
+   "label": "Timber House",
+   "title": "House Example in Minecraft #shorts",
+   "status": "online",
+   "published": "2026-12-17T17:00:13Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "downloads": null,
+   "blocks": 1574,
+   "url": "https://www.youtube.com/shorts/IyZZwLWLOlU",
+   "videoId": "IyZZwLWLOlU"
+  },
+  {
    "platform": "tiktok",
    "key": "house",
    "label": "Timber House",
@@ -69,20 +84,6 @@
    "downloads": null,
    "blocks": 1574,
    "url": "https://www.tiktok.com/@blockbyblockexamples/video/7718781050331090198"
-  },
-  {
-   "platform": "youtube",
-   "key": "house",
-   "label": "Timber House",
-   "title": "House Example in Minecraft #shorts",
-   "status": "geplant",
-   "published": "2026-12-17T17:00:00.000Z",
-   "views": null,
-   "likes": null,
-   "comments": null,
-   "downloads": null,
-   "blocks": 1574,
-   "url": null
   },
   {
    "platform": "tiktok",
