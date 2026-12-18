@@ -10,7 +10,12 @@
       "handle": "@BlockByBlockExamples",
       "url": "https://www.youtube.com/@BlockByBlockExamples/shorts",
       "followerLabel": "Abonnenten",
-      "metrics": ["views", "followers", "likes", "comments"],
+      "metrics": [
+        "views",
+        "followers",
+        "likes",
+        "comments"
+      ],
       "slot": 1
     },
     {
@@ -20,7 +25,12 @@
       "handle": "@blockbyblockexamples",
       "url": "https://www.tiktok.com/@blockbyblockexamples",
       "followerLabel": "Follower",
-      "metrics": ["views", "followers", "likes", "comments"],
+      "metrics": [
+        "views",
+        "followers",
+        "likes",
+        "comments"
+      ],
       "slot": 2
     },
     {
@@ -30,17 +40,129 @@
       "handle": "",
       "url": "",
       "followerLabel": "Follower",
-      "metrics": ["views", "downloads"],
+      "metrics": [
+        "views",
+        "downloads"
+      ],
       "slot": 3
     }
   ],
+  "methods": [
+    {
+      "id": "zeitraffer",
+      "name": "Methode 0: Bau-Zeitraffer",
+      "short": "Methode 0",
+      "since": "2026-12-13",
+      "description": "Das Bauwerk baut sich Block für Block von allein auf, im 3x-Tempo. Keine Spielerfigur, kein Hook, kein Download-Link."
+    },
+    {
+      "id": "schablone-1",
+      "name": "Schablone 1: Baumeister",
+      "short": "Schablone 1",
+      "since": "2026-12-20",
+      "description": "Feste Kamera, eine Spielerfigur baut das Haus wie ein Mensch im 3x-Tempo. Hook am Anfang, Blockzähler unten, Endkarte „Download this build – for free“ mit Link zu Brictora."
+    }
+  ],
   "builds": [
-    { "key": "castle", "label": "Castle", "match": ["castle"], "blocks": 5350 },
-    { "key": "tower", "label": "Wizard Tower", "match": ["tower"], "blocks": 2501 },
-    { "key": "villa", "label": "Modern Villa", "match": ["villa"], "blocks": 1925 },
-    { "key": "lighthouse", "label": "Lighthouse", "match": ["lighthouse"], "blocks": 2191 },
-    { "key": "house", "label": "Timber House", "match": ["house"], "blocks": 1574 },
-    { "key": "windmill", "label": "Windmill", "match": ["windmill"], "blocks": 1471 },
-    { "key": "pagoda", "label": "Pagoda", "match": ["pagoda"], "blocks": 3678 }
+    {
+      "key": "medieval-house",
+      "label": "Medieval House",
+      "match": [
+        "medieval house"
+      ],
+      "blocks": 1503,
+      "method": "schablone-1"
+    },
+    {
+      "key": "blacksmith-house",
+      "label": "Blacksmith House",
+      "match": [
+        "blacksmith"
+      ],
+      "blocks": 1226,
+      "method": "schablone-1"
+    },
+    {
+      "key": "cozy-tavern",
+      "label": "Cozy Tavern",
+      "match": [
+        "tavern"
+      ],
+      "blocks": 1312,
+      "method": "schablone-1"
+    },
+    {
+      "key": "fishermans-cottage",
+      "label": "Fisherman's Cottage",
+      "match": [
+        "fisherman",
+        "cottage"
+      ],
+      "blocks": 1102,
+      "method": "schablone-1"
+    },
+    {
+      "key": "castle",
+      "label": "Castle",
+      "match": [
+        "castle"
+      ],
+      "blocks": 5350,
+      "method": "zeitraffer"
+    },
+    {
+      "key": "tower",
+      "label": "Wizard Tower",
+      "match": [
+        "tower"
+      ],
+      "blocks": 2501,
+      "method": "zeitraffer"
+    },
+    {
+      "key": "villa",
+      "label": "Modern Villa",
+      "match": [
+        "villa"
+      ],
+      "blocks": 1925,
+      "method": "zeitraffer"
+    },
+    {
+      "key": "lighthouse",
+      "label": "Lighthouse",
+      "match": [
+        "lighthouse"
+      ],
+      "blocks": 2191,
+      "method": "zeitraffer"
+    },
+    {
+      "key": "house",
+      "label": "Timber House",
+      "match": [
+        "house"
+      ],
+      "blocks": 1574,
+      "method": "zeitraffer"
+    },
+    {
+      "key": "windmill",
+      "label": "Windmill",
+      "match": [
+        "windmill"
+      ],
+      "blocks": 1471,
+      "method": "zeitraffer"
+    },
+    {
+      "key": "pagoda",
+      "label": "Pagoda",
+      "match": [
+        "pagoda"
+      ],
+      "blocks": 3678,
+      "method": "zeitraffer"
+    }
   ]
 }

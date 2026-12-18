@@ -1,6 +1,6 @@
 // Holt die aktuellen Zahlen von YouTube (Data API) und itch.io (API) und schreibt sie nach data/.
 // Läuft stündlich über GitHub Actions. Schlüssel kommen nur aus Umgebungsvariablen (GitHub Secrets).
-import { readJson, writeJsonIfChanged, num, sum, slug, appendSnapshot, compact, mergeItems, uniqueKeys, replaceComments } from "./lib.mjs";
+import { readJson, writeJsonIfChanged, num, sum, slug, matchBuild as findBuild, appendSnapshot, compact, mergeItems, uniqueKeys, replaceComments } from "./lib.mjs";
 
 const config = await readJson("config.json");
 const snapFile = await readJson("data/snapshots.json", { snapshots: [] });
@@ -8,10 +8,7 @@ const itemFile = await readJson("data/items.json", { items: [] });
 const commentFile = await readJson("data/comments.json", { comments: [] });
 const nowIso = new Date().toISOString();
 
-function matchBuild(title) {
-  const t = String(title || "").toLowerCase();
-  return (config.builds || []).find((b) => b.match.some((m) => t.includes(m))) || null;
-}
+const matchBuild = (title) => findBuild(config, title);
 
 async function getJson(url, headers = {}) {
   const res = await fetch(url, { headers });

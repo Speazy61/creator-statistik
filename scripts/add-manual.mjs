@@ -8,7 +8,7 @@
 //                                 "published": "2026-12-14T20:00:00+01:00", "id": "optional", "parentId": "optional" } ] }
 // Werden "comments" mitgegeben, ersetzen sie alle bisherigen Kommentare dieser Plattform.
 import { readFile } from "node:fs/promises";
-import { readJson, writeJsonIfChanged, num, appendSnapshot, compact, mergeItems, uniqueKeys, replaceComments } from "./lib.mjs";
+import { readJson, writeJsonIfChanged, num, matchBuild, appendSnapshot, compact, mergeItems, uniqueKeys, replaceComments } from "./lib.mjs";
 
 const file = process.argv[2];
 if (!file) { console.error("Bitte die Eingabedatei angeben: node scripts/add-manual.mjs eingabe.json"); process.exit(1); }
@@ -25,7 +25,13 @@ let items = itemFile.items || [];
 
 if (input.snapshot) appendSnapshot(snapshots, platform.id, t, input.snapshot, true);
 if (Array.isArray(input.items)) {
-  const clean = uniqueKeys(input.items.map((i) => ({
+  const known = new Map((config.builds || []).map((b) => [b.key, b]));
+  const clean = uniqueKeys(input.items.map((i) => {
+    // Unbekannter key: über den Titel einem Bauwerk aus config.json zuordnen
+    const b = known.get(String(i.key || "").trim()) || matchBuild(config, i.title || i.label);
+    if (b && !known.has(String(i.key || "").trim()) && !/-alt$/.test(String(i.key || ""))) { i.key = b.key; i.label = b.label; if (i.blocks == null) i.blocks = b.blocks; }
+    return i;
+  }).map((i) => ({
     platform: platform.id,
     key: String(i.key || "").trim() || "eintrag",
     label: String(i.label || i.title || i.key || ""),
@@ -34,7 +40,8 @@ if (Array.isArray(input.items)) {
     published: i.published ? new Date(i.published).toISOString() : null,
     views: num(i.views), likes: num(i.likes), comments: num(i.comments), downloads: num(i.downloads),
     blocks: num(i.blocks),
-    url: typeof i.url === "string" && i.url.startsWith("https://") ? i.url : null
+    url: typeof i.url === "string" && i.url.startsWith("https://") ? i.url : null,
+    ...(typeof i.method === "string" && i.method ? { method: i.method } : {})
   })));
   items = mergeItems(items, platform.id, clean, t);
 }

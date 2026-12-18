@@ -36,6 +36,12 @@ export function sum(items, key) {
   return total;
 }
 
+// Sucht das Bauwerk aus config.builds, dessen Suchwort im Titel vorkommt (erster Treffer gewinnt).
+export function matchBuild(config, text) {
+  const t = String(text || "").toLowerCase();
+  return (config.builds || []).find((b) => (b.match || []).some((m) => t.includes(String(m).toLowerCase()))) || null;
+}
+
 export function slug(text) {
   return String(text || "").toLowerCase()
     .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
