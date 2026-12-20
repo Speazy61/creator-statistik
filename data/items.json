@@ -85,6 +85,21 @@
    "url": "https://www.youtube.com/shorts/rdQ32A0jZrY"
   },
   {
+   "platform": "youtube",
+   "key": "medieval-house",
+   "label": "Medieval House",
+   "title": "Medieval House Example in Minecraft #shorts",
+   "status": "online",
+   "published": "2026-12-20T17:00:21Z",
+   "views": 4,
+   "likes": 0,
+   "comments": 0,
+   "downloads": null,
+   "blocks": 1503,
+   "url": "https://www.youtube.com/shorts/s6pTNkMScg0",
+   "videoId": "s6pTNkMScg0"
+  },
+  {
    "platform": "tiktok",
    "key": "medieval-house",
    "label": "Medieval House",
@@ -97,20 +112,6 @@
    "downloads": null,
    "blocks": 1503,
    "url": null
-  },
-  {
-   "platform": "youtube",
-   "key": "medieval-house",
-   "label": "Medieval House",
-   "title": "Medieval House Example in Minecraft #shorts",
-   "status": "geplant",
-   "published": "2026-12-20T17:00:00.000Z",
-   "views": null,
-   "likes": null,
-   "comments": null,
-   "downloads": null,
-   "blocks": 1503,
-   "url": "https://www.youtube.com/shorts/s6pTNkMScg0"
   },
   {
    "platform": "youtube",
