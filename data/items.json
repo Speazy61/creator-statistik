@@ -57,6 +57,21 @@
    "url": "https://www.youtube.com/shorts/0RgE4sllOOY"
   },
   {
+   "platform": "youtube",
+   "key": "blacksmith-house",
+   "label": "Blacksmith House",
+   "title": "Blacksmith House Example in Minecraft #shorts",
+   "status": "online",
+   "published": "2026-12-21T17:00:07Z",
+   "views": 10,
+   "likes": 1,
+   "comments": 0,
+   "downloads": null,
+   "blocks": 1226,
+   "url": "https://www.youtube.com/shorts/rdQ32A0jZrY",
+   "videoId": "rdQ32A0jZrY"
+  },
+  {
    "platform": "tiktok",
    "key": "blacksmith-house",
    "label": "Blacksmith House",
@@ -69,20 +84,6 @@
    "downloads": null,
    "blocks": 1226,
    "url": null
-  },
-  {
-   "platform": "youtube",
-   "key": "blacksmith-house",
-   "label": "Blacksmith House",
-   "title": "Blacksmith House Example in Minecraft #shorts",
-   "status": "geplant",
-   "published": "2026-12-21T17:00:00.000Z",
-   "views": null,
-   "likes": null,
-   "comments": null,
-   "downloads": null,
-   "blocks": 1226,
-   "url": "https://www.youtube.com/shorts/rdQ32A0jZrY"
   },
   {
    "platform": "youtube",
