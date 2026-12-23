@@ -1,6 +1,21 @@
 {
  "items": [
   {
+   "platform": "youtube",
+   "key": "fishermans-cottage",
+   "label": "Fisherman's Cottage",
+   "title": "Fisherman's Cottage Example in Minecraft #shorts",
+   "status": "online",
+   "published": "2026-12-23T17:00:04Z",
+   "views": 3,
+   "likes": 0,
+   "comments": 0,
+   "downloads": null,
+   "blocks": 1102,
+   "url": "https://www.youtube.com/shorts/BPHgfJ6L4uA",
+   "videoId": "BPHgfJ6L4uA"
+  },
+  {
    "platform": "tiktok",
    "key": "fishermans-cottage",
    "label": "Fisherman's Cottage",
@@ -13,20 +28,6 @@
    "downloads": null,
    "blocks": 1102,
    "url": null
-  },
-  {
-   "platform": "youtube",
-   "key": "fishermans-cottage",
-   "label": "Fisherman's Cottage",
-   "title": "Fisherman's Cottage Example in Minecraft #shorts",
-   "status": "geplant",
-   "published": "2026-12-23T17:00:00.000Z",
-   "views": null,
-   "likes": null,
-   "comments": null,
-   "downloads": null,
-   "blocks": 1102,
-   "url": "https://www.youtube.com/shorts/BPHgfJ6L4uA"
   },
   {
    "platform": "youtube",
@@ -64,7 +65,7 @@
    "title": "Blacksmith House Example in Minecraft #shorts",
    "status": "online",
    "published": "2026-12-21T17:00:07Z",
-   "views": 971,
+   "views": 974,
    "likes": 9,
    "comments": 0,
    "downloads": null,
