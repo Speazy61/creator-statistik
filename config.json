@@ -61,9 +61,52 @@
       "short": "Schablone 1",
       "since": "2026-12-20",
       "description": "Feste Kamera, eine Spielerfigur baut das Haus wie ein Mensch im 3x-Tempo. Hook am Anfang, Blockzähler unten, Endkarte „Download this build – for free“ mit Link zu Brictora."
+    },
+    {
+      "id": "schablone-2",
+      "name": "Schablone 2: Baumeister direkt",
+      "short": "Schablone 2",
+      "since": "2026-12-24",
+      "description": "Wie Schablone 1, aber ohne Hook: Die Spielerfigur baut ab der ersten Sekunde. Riesenbauten an echten Orten in der Minecraft-Welt, im 3x-Tempo. Blockzähler unten, Endkarte mit Download über Brictora."
     }
   ],
   "builds": [
+    {
+      "key": "dragon-tower",
+      "label": "Dragon Tower",
+      "match": [
+        "dragon"
+      ],
+      "blocks": 14247,
+      "method": "schablone-2"
+    },
+    {
+      "key": "floating-island",
+      "label": "Floating Island",
+      "match": [
+        "floating island"
+      ],
+      "blocks": 16512,
+      "method": "schablone-2"
+    },
+    {
+      "key": "giant-treehouse",
+      "label": "Giant Treehouse",
+      "match": [
+        "treehouse"
+      ],
+      "blocks": 11845,
+      "method": "schablone-2"
+    },
+    {
+      "key": "pirate-ship",
+      "label": "Pirate Ship",
+      "match": [
+        "pirate"
+      ],
+      "blocks": 7697,
+      "method": "schablone-2"
+    },
     {
       "key": "medieval-house",
       "label": "Medieval House",
