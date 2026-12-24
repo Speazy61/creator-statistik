@@ -2,6 +2,21 @@
  "items": [
   {
    "platform": "youtube",
+   "key": "dragon-tower",
+   "label": "Dragon Tower",
+   "title": "Dragon Tower Example in Minecraft #shorts",
+   "status": "online",
+   "published": "2026-12-24T17:00:10Z",
+   "views": 16,
+   "likes": 0,
+   "comments": 0,
+   "downloads": null,
+   "blocks": 14247,
+   "url": "https://www.youtube.com/shorts/ELDMzV5roP4",
+   "videoId": "ELDMzV5roP4"
+  },
+  {
+   "platform": "youtube",
    "key": "fishermans-cottage",
    "label": "Fisherman's Cottage",
    "title": "Fisherman's Cottage Example in Minecraft #shorts",
